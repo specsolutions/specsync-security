@@ -3,9 +3,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "serialNumber": "urn:uuid:6a65ed76-2e78-4df2-8f39-31a553af32ce",
-  "version": 2,
+  "version": 3,
   "metadata": {
-    "timestamp": "2026-11-25T06:26:16Z",
+    "timestamp": "2026-12-11T08:33:02Z",
     "supplier": {
       "name": "Spec Solutions Kft."
     },
@@ -26,6 +26,12 @@
   "components": [
     {
       "type": "library",
+      "bom-ref": "pkg:nuget/Microsoft.Bcl.Cryptography",
+      "name": "Microsoft.Bcl.Cryptography",
+      "purl": "pkg:nuget/Microsoft.Bcl.Cryptography"
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:nuget/System.Security.Cryptography.Pkcs",
       "name": "System.Security.Cryptography.Pkcs",
       "purl": "pkg:nuget/System.Security.Cryptography.Pkcs"
@@ -35,6 +41,12 @@
       "bom-ref": "pkg:nuget/System.Security.Cryptography.Xml",
       "name": "System.Security.Cryptography.Xml",
       "purl": "pkg:nuget/System.Security.Cryptography.Xml"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/System.Text.Json",
+      "name": "System.Text.Json",
+      "purl": "pkg:nuget/System.Text.Json"
     }
   ],
   "vulnerabilities": [
@@ -292,6 +304,67 @@
           "versions": [
             {
               "range": "vers:nuget/>=8.0.0|<=8.0.4|>=9.0.0|<=9.0.20|>=10.0.0|<=10.0.12|>=11.0.0-preview.1|<=11.0.0-rc.1",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bom-ref": "vex-cve-2026-128145",
+      "id": "CVE-2026-128145",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128145"
+      },
+      "references": [
+        {
+          "id": "GHSA-jhxf-6qff-p2jg",
+          "source": {
+            "name": "GitHub Advisories",
+            "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+          }
+        }
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "GitHub Advisories",
+            "url": "https://github.com/advisories/GHSA-jhxf-6qff-p2jg"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "cwes": [
+        407
+      ],
+      "description": ".NET denial of service vulnerability when validating crafted JSON or CBOR input (System.Text.Json, Microsoft.Bcl.Cryptography, System.Formats.Cbor).",
+      "published": "2026-12-10T01:42:20Z",
+      "analysis": {
+        "state": "not_affected",
+        "justification": "requires_configuration",
+        "detail": "SpecSync uses System.Text.Json directly only for reading Cucumber Messages NDJSON test result files in the publish-test-results command. This code runs only when the Cucumber Messages NDJSON result format is configured explicitly (in the configuration file or with the --testResultFormat option); the result file is produced by a test tool that the user selected for the same pipeline. All other JSON processing in SpecSync uses Newtonsoft.Json. The Azure.Identity library uses System.Text.Json only to process Microsoft Entra ID token responses received over TLS. SpecSync does not process CBOR data, and Microsoft.Bcl.Cryptography is included only as a dependency of other components. SpecSync is a short-lived command-line tool, not a service: it runs in interactive sessions or in CI pipelines that are bounded by a timeout, where excessive CPU use would be noticed and stopped, so the vulnerability cannot be used for a denial of service. SpecSync v5.8.0 and the next v3.4 release include version 10.0.16, which is not affected.",
+        "firstIssued": "2026-12-11T08:33:02Z",
+        "lastUpdated": "2026-12-11T08:33:02Z"
+      },
+      "affects": [
+        {
+          "ref": "pkg:nuget/System.Text.Json",
+          "versions": [
+            {
+              "range": "vers:nuget/>=10.0.0|<=10.0.15|11.0.0",
+              "status": "affected"
+            }
+          ]
+        },
+        {
+          "ref": "pkg:nuget/Microsoft.Bcl.Cryptography",
+          "versions": [
+            {
+              "range": "vers:nuget/>=10.0.0|<=10.0.15|11.0.0",
               "status": "affected"
             }
           ]

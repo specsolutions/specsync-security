@@ -5,7 +5,7 @@
   "serialNumber": "urn:uuid:6a65ed76-2e78-4df2-8f39-31a553af32ce",
   "version": 3,
   "metadata": {
-    "timestamp": "2026-12-11T08:33:02Z",
+    "timestamp": "2026-12-11T09:08:47Z",
     "supplier": {
       "name": "Spec Solutions Kft."
     },
@@ -374,6 +374,76 @@
         },
         {
           "ref": "pkg:nuget/Microsoft.Bcl.Cryptography",
+          "versions": [
+            {
+              "range": "vers:nuget/>=10.0.0|<=10.0.15|11.0.0",
+              "status": "affected"
+            }
+          ]
+        },
+        {
+          "ref": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-x64",
+          "versions": [
+            {
+              "range": "vers:nuget/>=10.0.0|<=10.0.15|11.0.0",
+              "status": "affected"
+            }
+          ]
+        },
+        {
+          "ref": "pkg:nuget/Microsoft.NETCore.App.Runtime.osx-x64",
+          "versions": [
+            {
+              "range": "vers:nuget/>=10.0.0|<=10.0.15|11.0.0",
+              "status": "affected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bom-ref": "vex-cve-2026-136570",
+      "id": "CVE-2026-136570",
+      "source": {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136570"
+      },
+      "references": [
+        {
+          "id": "GHSA-mr7c-36pq-2g89",
+          "source": {
+            "name": "GitHub Advisories",
+            "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
+          }
+        }
+      ],
+      "ratings": [
+        {
+          "source": {
+            "name": "GitHub Advisories",
+            "url": "https://github.com/advisories/GHSA-mr7c-36pq-2g89"
+          },
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv31",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        }
+      ],
+      "cwes": [
+        770
+      ],
+      "description": ".NET denial of service vulnerability in System.Text.Json (unbounded caching of JSON property names, in the System.Text.Json package and the .NET runtime).",
+      "published": "2026-12-11T00:19:08Z",
+      "analysis": {
+        "state": "not_affected",
+        "justification": "requires_configuration",
+        "detail": "SpecSync uses System.Text.Json directly only for reading Cucumber Messages NDJSON test result files in the publish-test-results command. This code runs only when the Cucumber Messages NDJSON result format is configured explicitly (in the configuration file or with the --testResultFormat option); the result file is produced by a test tool that the user selected for the same pipeline. All other JSON processing in SpecSync uses Newtonsoft.Json. The Azure.Identity library uses System.Text.Json only to process Microsoft Entra ID token responses received over TLS. SpecSync is a short-lived command-line tool, not a service: the property name cache lives only for a single run, which runs in an interactive session or in a CI pipeline that is bounded by a timeout, where excessive memory use would be noticed and stopped, so the vulnerability cannot be used for a denial of service. The native packages and the Docker image bundle the .NET runtime, which contains the same System.Text.Json code, so the same analysis applies to it. SpecSync v5.8.0 and the next v3.4 release include version 10.0.16, which is not affected, and their native packages and Docker image bundle .NET runtime 10.0.16 or later.",
+        "firstIssued": "2026-12-11T09:08:47Z",
+        "lastUpdated": "2026-12-11T09:08:47Z"
+      },
+      "affects": [
+        {
+          "ref": "pkg:nuget/System.Text.Json",
           "versions": [
             {
               "range": "vers:nuget/>=10.0.0|<=10.0.15|11.0.0",

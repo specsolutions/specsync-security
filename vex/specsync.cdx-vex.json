@@ -31,6 +31,18 @@
       "purl": "pkg:nuget/Microsoft.Bcl.Cryptography"
     },
     {
+      "type": "framework",
+      "bom-ref": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-x64",
+      "name": "Microsoft.NETCore.App.Runtime.linux-x64",
+      "purl": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-x64"
+    },
+    {
+      "type": "framework",
+      "bom-ref": "pkg:nuget/Microsoft.NETCore.App.Runtime.osx-x64",
+      "name": "Microsoft.NETCore.App.Runtime.osx-x64",
+      "purl": "pkg:nuget/Microsoft.NETCore.App.Runtime.osx-x64"
+    },
+    {
       "type": "library",
       "bom-ref": "pkg:nuget/System.Security.Cryptography.Pkcs",
       "name": "System.Security.Cryptography.Pkcs",
@@ -341,12 +353,12 @@
       "cwes": [
         407
       ],
-      "description": ".NET denial of service vulnerability when validating crafted JSON or CBOR input (System.Text.Json, Microsoft.Bcl.Cryptography, System.Formats.Cbor).",
+      "description": ".NET denial of service vulnerability when validating crafted JSON or CBOR input (System.Text.Json, Microsoft.Bcl.Cryptography, System.Formats.Cbor and the .NET runtime).",
       "published": "2026-12-10T01:42:20Z",
       "analysis": {
         "state": "not_affected",
         "justification": "requires_configuration",
-        "detail": "SpecSync uses System.Text.Json directly only for reading Cucumber Messages NDJSON test result files in the publish-test-results command. This code runs only when the Cucumber Messages NDJSON result format is configured explicitly (in the configuration file or with the --testResultFormat option); the result file is produced by a test tool that the user selected for the same pipeline. All other JSON processing in SpecSync uses Newtonsoft.Json. The Azure.Identity library uses System.Text.Json only to process Microsoft Entra ID token responses received over TLS. SpecSync does not process CBOR data, and Microsoft.Bcl.Cryptography is included only as a dependency of other components. SpecSync is a short-lived command-line tool, not a service: it runs in interactive sessions or in CI pipelines that are bounded by a timeout, where excessive CPU use would be noticed and stopped, so the vulnerability cannot be used for a denial of service. SpecSync v5.8.0 and the next v3.4 release include version 10.0.16, which is not affected.",
+        "detail": "SpecSync uses System.Text.Json directly only for reading Cucumber Messages NDJSON test result files in the publish-test-results command. This code runs only when the Cucumber Messages NDJSON result format is configured explicitly (in the configuration file or with the --testResultFormat option); the result file is produced by a test tool that the user selected for the same pipeline. All other JSON processing in SpecSync uses Newtonsoft.Json. The Azure.Identity library uses System.Text.Json only to process Microsoft Entra ID token responses received over TLS. SpecSync does not process CBOR data, and Microsoft.Bcl.Cryptography is included only as a dependency of other components. SpecSync is a short-lived command-line tool, not a service: it runs in interactive sessions or in CI pipelines that are bounded by a timeout, where excessive CPU use would be noticed and stopped, so the vulnerability cannot be used for a denial of service. The native packages and the Docker image bundle the .NET runtime, which contains the same System.Text.Json code, so the same analysis applies to it. SpecSync v5.8.0 and the next v3.4 release include version 10.0.16, which is not affected, and their native packages and Docker image bundle .NET runtime 10.0.16 or later.",
         "firstIssued": "2026-12-11T08:33:02Z",
         "lastUpdated": "2026-12-11T08:33:02Z"
       },
@@ -362,6 +374,24 @@
         },
         {
           "ref": "pkg:nuget/Microsoft.Bcl.Cryptography",
+          "versions": [
+            {
+              "range": "vers:nuget/>=10.0.0|<=10.0.15|11.0.0",
+              "status": "affected"
+            }
+          ]
+        },
+        {
+          "ref": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-x64",
+          "versions": [
+            {
+              "range": "vers:nuget/>=10.0.0|<=10.0.15|11.0.0",
+              "status": "affected"
+            }
+          ]
+        },
+        {
+          "ref": "pkg:nuget/Microsoft.NETCore.App.Runtime.osx-x64",
           "versions": [
             {
               "range": "vers:nuget/>=10.0.0|<=10.0.15|11.0.0",
